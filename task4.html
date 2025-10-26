@@ -1,0 +1,29 @@
+<html>
+<head>
+<title>Task 4-Setup and Use a Firewall on Windows </title>
+<body>
+<h3>Objective: Configure and test basic firewall rules to allow or block traffic</h3>
+<br>Tools:  Windows Firewall </br>
+<p>Step 1: Open firewall configuration tool- Open PowerShell and run wf.msc or Control Panel > System and Security > Windows Firewall 
+<br> <img src="f2.jpg" alt="My Image" width="500" height="300"></br>
+<br>Step 2: List current firewall rules - netsh advfirewall firewall show rule name=all  or  Windows Defender Firewall with Advanced Security >Active firewall rules</br>
+<br>  <img src="f3.jpg" alt="My Image" width="500" height="300"> or</br>
+<br>  <img src="f4.jpg" alt="My Image" width="500" height="300"></br>
+<br>Step 3:  Add a Rule to Block Inbound Traffic on Port 23 (Telnet) - netsh advfirewall firewall add rule name="Block Telnet" dir=in action=block protocol=TCP
+localport=23  or
+<br>Open Windows Defender Firewall with Advanced Security.>Inbound Rules >New Rule >Port and click Next.>Specific local ports and enter 23. Then click Next.>Select Block the Connection and click Next.>Check all three profiles (Domain, Private, and Public) and click Next.>Give the rule a name and click Finish. 
+<br>  <img src="fw5.jpg" alt="My Image" width="500" height="300"></br>
+<br>  <img src="fw6.jpg" alt="My Image" width="500" height="300"></br>
+<br>  <img src="fw7.jpg" alt="My Image" width="500" height="300"></br>
+<br>  <img src="fw8.jpg" alt="My Image" width="400" height="300"></br>
+<br>Step 4: Test the rule by attempting to connect to that port locally or remotely. -  telnet <your ip> 23 the status will be "Fail"</br>
+<br>Step 5: Remove the test block rule to restore original state - netsh advfirewall firewall delete rule name="Block Telnet"</br>
+<br>  <img src="fw10.jpg" alt="My Image" width="500" height="300"></br>
+<h4>Summary</h4>
+<br>A firewall filters network traffic by applying security rules based on ports, IP addresses, and
+protocols. It protects the system from unauthorized access by allowing or denying specific traffic. In
+this lab, inbound Telnet connections were blocked successfully, demonstrating how firewall rules
+can control access.</br>
+</body>
+</head>
+</html>
